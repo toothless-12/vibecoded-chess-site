@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гамбит — шахматный клуб: играй, решай, учись</title>
+  <meta name="description" content="Клубный шахматный сервер: партии с компьютером, задачи, разбор дебютов, рейтинг игроков и турниры.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Клуб «Гамбит» · основан в 2011</p>
+          <h1 class="h-display">Шахматы —<br>это ремесло.</h1>
+          <p class="lead">Сервер клуба с работающим движком: играйте с компьютером в браузере, решайте ежедневные задачи, изучайте дебюты на живых досках и следите за клубным рейтингом.</p>
+          <div class="hero-actions">
+            <a class="btn btn--accent btn--lg" href="play.html">Начать партию</a>
+            <a class="btn btn--ghost btn--lg" href="puzzles.html">Задача дня</a>
+          </div>
+        </div>
+        <div>
+          <div id="hero-board" class="board-shell" title="Нажмите, чтобы перейти к следующему ходу"></div>
+          <p class="hero-side__caption">
+            <span id="hero-ply">начальная позиция</span>
+            <span>Моргенштерн — Андерсен, 1858</span>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="stat-strip" aria-label="Клуб в цифрах">
+        <div><span class="num">2 418</span><span class="lbl">членов клуба</span></div>
+        <div><span class="num">146 902</span><span class="lbl">партий сыграно в 2025 году</span></div>
+        <div><span class="num">31 040</span><span class="lbl">задач в библиотеке</span></div>
+        <div><span class="num">12</span><span class="lbl">турниров в сезонном календаре</span></div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section">
+        <div class="split" style="margin-bottom:36px;">
+          <p class="eyebrow">Что внутри</p>
+          <h2 class="h-section">Четыре инструмента,<br>один клуб.</h2>
+        </div>
+        <article class="feature-row">
+          <h3>Партия с движком</h3>
+          <p>Полные правила ФИДЕ: рокировка, взятие на проходе, превращение, правило 50 ходов. Три уровня компьютера, часы, отмена хода, нотация и оценка позиции.</p>
+          <a href="play.html">Играть →</a>
+        </article>
+        <article class="feature-row">
+          <h3>Задачи</h3>
+          <p>Позиции из реальных клубных партий: мат в один и в два, вилки, связки, завлечение. Доска не принимает неверный ход — как на настоящем решальнике.</p>
+          <a href="puzzles.html">Решать →</a>
+        </article>
+        <article class="feature-row">
+          <h3>Дебютный справочник</h3>
+          <p>Десять дебютов от сицилианской защиты до партии в 1. e4 — с вариантами на интерактивной доске и короткими комментариями: план за белых, план за чёрных.</p>
+          <a href="openings.html">Открыть →</a>
+        </article>
+        <article class="feature-row">
+          <h3>Рейтинг и турниры</h3>
+          <p>Классический, быстрые и блиц-рейтинги членов клуба, швейцарки по выходным и еженедельный блиц-блицкриг по средам. Регистрация — в пару кликов.</p>
+          <a href="players.html">Смотреть рейтинг →</a>
+        </article>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section">
+        <div class="split" style="margin-bottom:32px;">
+          <div>
+            <p class="eyebrow">Сейчас в лобби</p>
+            <h2 class="h-sub" style="margin-top:12px;">Игроки ждут соперника</h2>
+          </div>
+          <p class="muted" style="align-self:end;">Вызовы открыты для всех членов клуба. Чтобы принять, выберите контроль времени — и доска откроется в браузере.</p>
+        </div>
+        <div>
+          <div class="challenge-row">
+            <span class="who"><span class="dot"></span>Марина Коваль</span>
+            <span class="rating">1843</span>
+            <span class="tc">10+0 · рапид</span>
+            <a class="btn btn--sm btn--accent" href="play.html">Принять</a>
+          </div>
+          <div class="challenge-row">
+            <span class="who"><span class="dot"></span>Артём Лисицын</span>
+            <span class="rating">2011</span>
+            <span class="tc">5+0 · блиц</span>
+            <a class="btn btn--sm btn--accent" href="play.html">Принять</a>
+          </div>
+          <div class="challenge-row">
+            <span class="who"><span class="dot dot--away"></span>Ольга Дементьева</span>
+            <span class="rating">1677</span>
+            <span class="tc">15+10 · классика</span>
+            <a class="btn btn--sm" href="play.html">Принять</a>
+          </div>
+          <div class="challenge-row">
+            <span class="who"><span class="dot dot--away"></span>Пётр Хабаров</span>
+            <span class="rating">2210</span>
+            <span class="tc">3+2 · блиц</span>
+            <a class="btn btn--sm" href="play.html">Принять</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section" style="border-bottom:0;">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Ближайшее</p>
+            <h2 class="h-sub" style="margin-top:12px;">Календарь клуба</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Дата</th><th>Турнир</th><th>Формат</th></tr></thead>
+              <tbody>
+                <tr><td class="num">06.12</td><td><a href="tournaments.html" style="text-decoration:none;font-weight:600;">Декабрьская швейцарка</a></td><td>90+30 · 5 туров</td></tr>
+                <tr><td class="num">10.12</td><td><a href="tournaments.html" style="text-decoration:none;font-weight:600;">Среда-блиц №41</a></td><td>3+2 · 9 туров</td></tr>
+                <tr><td class="num">20.12</td><td><a href="tournaments.html" style="text-decoration:none;font-weight:600;">Рапид-купочка</a></td><td>15+10 · 7 туров</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:16px;"><a class="btn btn--ghost" href="tournaments.html">Весь календарь</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="js/engine.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

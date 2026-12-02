@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тарифы — Гамбит</title>
+  <meta name="description" content="Тарифы клуба «Гамбит»: бесплатный доступ, клубный и мастерский планы. Игра, задачи, разборы и турниры.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="page-head" style="padding-bottom:24px;">
+        <p class="eyebrow">Членство</p>
+        <h1 class="h-section" style="margin-top:12px;">Тарифы</h1>
+        <p class="lead" style="margin-top:10px;">Базовая игра бесплатна навсегда. Платные планы добавляют тренажёры и турниры без ограничений. Отмена — в один клик, без звонков.</p>
+      </div>
+
+      <section style="padding:32px 0 72px;">
+        <div class="billing-toggle" style="margin-bottom:20px;">
+          <span style="margin-right:12px;">Период оплаты:</span>
+          <div class="seg" id="billing-seg" role="group" aria-label="Период оплаты">
+            <button type="button" class="is-on" data-mode="month">Месяц</button>
+            <button type="button" data-mode="year">Год −17%</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="border-top:1px solid var(--line-strong);">
+          <table class="data pricing">
+            <thead>
+              <tr>
+                <th scope="col" style="width:30%;">Что входит</th>
+                <th scope="col">Новичок</th>
+                <th scope="col" class="hl">Клубный</th>
+                <th scope="col">Мастерский</th>
+              </tr>
+              <tr>
+                <td></td>
+                <td class="price-cell" data-price="free">0 ₽</td>
+                <td class="price-cell hl" data-price="club">390 ₽<br><small data-price-note>в месяц</small></td>
+                <td class="price-cell" data-price="master">890 ₽<br><small data-price-note>в месяц</small></td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Партии с компьютером</td>
+                <td class="yes">Три уровня</td>
+                <td class="yes hl">Три уровня</td>
+                <td class="yes">Три уровня</td>
+              </tr>
+              <tr>
+                <td>Задачи в день</td>
+                <td>3</td>
+                <td class="hl">Без ограничений</td>
+                <td class="yes">Без ограничений</td>
+              </tr>
+              <tr>
+                <td>Часы и нотация партий</td>
+                <td class="yes">Да</td>
+                <td class="yes hl">Да</td>
+                <td class="yes">Да</td>
+              </tr>
+              <tr>
+                <td>Дебютный справочник</td>
+                <td class="no">—</td>
+                <td class="yes hl">Полный</td>
+                <td class="yes">Полный</td>
+              </tr>
+              <tr>
+                <td>Клубные турниры</td>
+                <td>Только блиц по средам</td>
+                <td class="yes hl">Все события</td>
+                <td class="yes">Все события</td>
+              </tr>
+              <tr>
+                <td>Разбор партий наставником</td>
+                <td class="no">—</td>
+                <td class="no hl">—</td>
+                <td class="yes">2 партии в месяц</td>
+              </tr>
+              <tr>
+                <td>Приоритет в лобби</td>
+                <td class="no">—</td>
+                <td class="yes hl">Да</td>
+                <td class="yes">Да</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td><a class="btn btn--sm btn--ghost" href="login.html#register">Начать</a></td>
+                <td class="hl"><a class="btn btn--sm btn--accent" href="login.html#register">Выбрать</a></td>
+                <td><a class="btn btn--sm btn--ghost" href="login.html#register">Выбрать</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="form-note" style="margin-top:18px;">Оплата картой, возврат в течение 14 дней, если не сыграно ни одной платной партии. Цены для физлиц, РФ.</p>
+      </section>
+    </div>
+  </main>
+  <script src="js/pricing.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

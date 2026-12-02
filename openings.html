@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дебюты — Гамбит</title>
+  <meta name="description" content="Десять дебютов на интерактивной доске: итальянская партия, сицилианская защита, ферзевый гамбит и другие, с планами за обе стороны.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="page-head" style="padding-bottom:24px;">
+        <p class="eyebrow">Справочник</p>
+        <h1 class="h-section" style="margin-top:12px;">Дебюты</h1>
+        <p class="lead" style="margin-top:10px;">Десять основных дебютов клуба с вариантами на живой доске. Нажмите на ход в варианте — доска покажет позицию; клик по доске прокручивает партию вперёд.</p>
+      </div>
+
+      <div class="split" style="padding:32px 0 72px;">
+        <div class="sticky">
+          <p class="eyebrow" style="margin-bottom:14px;">По коду ECO</p>
+          <div id="opening-list"></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;">
+            <h2 class="h-sub" id="opening-name">—</h2>
+            <span class="mono" id="opening-eco" style="font-size:13px;color:var(--ink-3);"></span>
+          </div>
+          <div id="opening-board" class="board-shell" style="max-width:480px;margin:14px 0;"></div>
+          <div class="move-line" id="opening-line" style="border:1px solid var(--line);background:#fff;border-radius:2px;padding:8px 10px;max-width:480px;"></div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn btn--sm btn--ghost" id="btn-open-start">В начало</button>
+            <button class="btn btn--sm btn--ghost" id="btn-open-end">В конец варианта</button>
+          </div>
+          <div class="split" style="margin-top:28px;gap:32px;">
+            <div>
+              <h3 style="font-size:19px;margin-bottom:8px;">План белых</h3>
+              <p class="opening-note" id="opening-white"></p>
+            </div>
+            <div>
+              <h3 style="font-size:19px;margin-bottom:8px;">План чёрных</h3>
+              <p class="opening-note" id="opening-black"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/engine.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/openings.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

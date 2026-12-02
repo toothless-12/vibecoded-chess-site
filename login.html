@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Гамбит</title>
+  <meta name="description" content="Вход и регистрация в шахматном клубе «Гамбит».">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="auth-layout">
+        <div>
+          <p class="eyebrow">Аккаунт</p>
+          <h1 class="h-section" style="margin:14px 0 18px;">Один аккаунт —<br>вся жизнь клуба.</h1>
+          <p class="lead" style="font-size:16px;">Рейтинги, история партий, прогресс по задачам и записи на турниры хранятся в профиле. Прототип: форма не отправляет данные на сервер.</p>
+          <hr class="rule" style="margin:28px 0;">
+          <ul style="list-style:none;display:grid;gap:12px;font-size:14.5px;color:var(--ink-2);">
+            <li>— Партии против движка с любой силой</li>
+            <li>— Ежедневные задачи из клубных партий</li>
+            <li>— Участие в швейцарках и блицах</li>
+            <li>— Рейтинг Эло в трёх видах программы</li>
+          </ul>
+        </div>
+        <div>
+          <div class="side-block" style="max-width:460px;">
+            <div class="side-block__head"><span>Вход</span></div>
+            <div class="side-block__body">
+              <form class="auth-form" id="login-form" novalidate>
+                <div class="field">
+                  <label for="email">Электронная почта</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="ivan@example.ru" required>
+                </div>
+                <div class="field">
+                  <label for="password">Пароль</label>
+                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Минимум 8 символов" minlength="8" required>
+                </div>
+                <button class="btn btn--accent" type="submit">Войти</button>
+                <p class="form-note" id="login-note">Нет аккаунта? <a href="#register" style="color:var(--accent-ink);">Зарегистрируйтесь</a> — это займёт минуту.</p>
+              </form>
+            </div>
+          </div>
+
+          <div class="side-block" id="register" style="max-width:460px;">
+            <div class="side-block__head"><span>Регистрация</span></div>
+            <div class="side-block__body">
+              <form class="auth-form" id="register-form" novalidate>
+                <div class="field">
+                  <label for="nick">Ник в клубе</label>
+                  <input id="nick" name="nick" type="text" autocomplete="username" placeholder="Например: e2e4_forever" required>
+                </div>
+                <div class="field">
+                  <label for="email2">Электронная почта</label>
+                  <input id="email2" name="email" type="email" autocomplete="email" placeholder="ivan@example.ru" required>
+                </div>
+                <div class="field">
+                  <label for="password2">Пароль</label>
+                  <input id="password2" name="password" type="password" autocomplete="new-password" placeholder="Минимум 8 символов" minlength="8" required>
+                </div>
+                <button class="btn" type="submit">Создать аккаунт</button>
+                <p class="form-note" id="register-note">Нажимая «Создать аккаунт», вы соглашаетесь с правилами клуба.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      function bind(formId, noteId, okText) {
+        var form = document.getElementById(formId);
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var note = document.getElementById(noteId);
+          if (!form.checkValidity()) {
+            note.textContent = 'Проверьте поля: почта и пароль (минимум 8 символов) обязательны.';
+            note.style.color = 'var(--danger)';
+            return;
+          }
+          note.textContent = okText;
+          note.style.color = 'var(--accent-ink)';
+        });
+      }
+      bind('login-form', 'login-note', 'Прототип: вход не выполняется, но поля заполнены верно.');
+      bind('register-form', 'register-note', 'Прототип: аккаунт не создан, данные никуда не отправляются.');
+    })();
+  </script>
+  <script src="js/shared.js"></script>
+</body>
+</html>
