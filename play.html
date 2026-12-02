@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Играть — Гамбит</title>
+  <meta name="description" content="Партия против шахматного движка прямо в браузере: три уровня, часы, нотация, отмена хода.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="page-head" style="padding-bottom:24px;">
+        <p class="eyebrow">Игровая</p>
+        <h1 class="h-section" style="margin-top:12px;">Партия с компьютером</h1>
+      </div>
+
+      <div class="play-layout" style="padding:32px 0 72px;">
+        <div>
+          <div class="player-strip">
+            <div id="captured-top" class="captured" aria-label="Съеденные фигуры соперника"></div>
+            <span id="clock-top" class="clock">5:00</span>
+          </div>
+          <div class="player-strip" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+            <div id="strip-top" class="player-strip__name"></div>
+          </div>
+          <div id="play-board" class="board-shell" style="margin:12px 0;"></div>
+          <div class="player-strip">
+            <div id="strip-bottom" class="player-strip__name"></div>
+            <span id="clock-bottom" class="clock">5:00</span>
+          </div>
+          <div class="player-strip" style="border-top:1px solid var(--line);">
+            <div id="captured-bottom" class="captured" aria-label="Ваши съеденные фигуры"></div>
+            <span id="game-status" class="game-status"></span>
+          </div>
+        </div>
+
+        <aside>
+          <div class="side-block">
+            <div class="side-block__head">
+              <span>Партия</span>
+              <span class="mono" id="eval-num">0.0</span>
+            </div>
+            <div class="side-block__body">
+              <div class="eval-bar" aria-label="Оценка позиции">
+                <span>ч</span>
+                <div class="eval-bar__track"><div class="eval-bar__fill" id="eval-fill"></div></div>
+                <span>б</span>
+              </div>
+              <div class="moves-panel" style="margin-top:2px;">
+                <div class="moves-panel__head">
+                  <span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);">Нотация</span>
+                </div>
+                <div class="moves-list" id="moves-list"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button class="btn btn--sm btn--ghost" id="btn-undo">Отменить ход</button>
+                <button class="btn btn--sm btn--ghost" id="btn-flip">Развернуть</button>
+                <button class="btn btn--sm btn--ghost" id="btn-resign">Сдаться</button>
+                <button class="btn btn--sm btn--accent" id="btn-new">Новая партия</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <div class="side-block__head"><span>Настройки</span></div>
+            <div class="side-block__body">
+              <div class="field">
+                <label id="lbl-color">Ваш цвет</label>
+                <div class="seg" id="seg-color" role="group" aria-labelledby="lbl-color">
+                  <button type="button" class="is-on" data-value="w">Белые</button>
+                  <button type="button" data-value="b">Чёрные</button>
+                </div>
+              </div>
+              <div class="field">
+                <label id="lbl-level">Сила компьютера</label>
+                <div class="seg" id="seg-level" role="group" aria-labelledby="lbl-level">
+                  <button type="button" data-value="1">Новичок</button>
+                  <button type="button" class="is-on" data-value="2">Клубный</button>
+                  <button type="button" data-value="3">Мастер</button>
+                </div>
+              </div>
+              <div class="field">
+                <label id="lbl-time">Контроль времени</label>
+                <div class="seg" id="seg-time" role="group" aria-labelledby="lbl-time">
+                  <button type="button" data-value="3+2">3+2</button>
+                  <button type="button" class="is-on" data-value="5+0">5+0</button>
+                  <button type="button" data-value="10+0">10+0</button>
+                  <button type="button" data-value="none">—</button>
+                </div>
+              </div>
+              <p class="form-note">Настройки применяются к новой партии.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/play.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

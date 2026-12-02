@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задачи — Гамбит</title>
+  <meta name="description" content="Шахматные задачи из клубных партий: мат в один и в два, вилки, связки. Доска принимает только верный ход.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>.shake { animation: shake .3s; } @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }</style>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="page-head" style="padding-bottom:24px;">
+        <p class="eyebrow">Тренажёр</p>
+        <h1 class="h-section" style="margin-top:12px;">Задачи</h1>
+        <p class="lead" style="margin-top:10px;">Позиции взяты из партий членов клуба. Ход белых; доска принимает только эталонное решение — как на решальнике.</p>
+      </div>
+
+      <div class="split" style="padding:32px 0 72px;">
+        <div class="sticky">
+          <p class="eyebrow" style="margin-bottom:14px;">Список задач <span class="mono" id="puzzle-progress" style="margin-left:auto;color:var(--accent-ink);"></span></p>
+          <div id="puzzle-list"></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap;">
+            <h2 class="h-sub" id="puzzle-title">—</h2>
+            <span class="p-meta mono" id="puzzle-meta" style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);"></span>
+          </div>
+          <div id="puzzle-board" class="board-shell" style="max-width:520px;"></div>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <button class="btn btn--sm btn--ghost" id="btn-puzzle-reset">Сначала</button>
+            <button class="btn btn--sm btn--accent" id="btn-puzzle-next">Следующая задача</button>
+          </div>
+          <p class="puzzle-feedback" id="puzzle-feedback" style="margin-top:14px;"></p>
+          <p class="opening-note" id="puzzle-note" style="margin-top:10px;"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/engine.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

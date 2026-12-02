@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рейтинг игроков — Гамбит</title>
+  <meta name="description" content="Рейтинг членов клуба «Гамбит»: классические, быстрые шахматы и блиц. Поиск по имени и городу.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <div class="page-head" style="padding-bottom:24px;">
+        <p class="eyebrow">Клубный рейтинг</p>
+        <h1 class="h-section" style="margin-top:12px;">Игроки</h1>
+        <p class="lead" style="margin-top:10px;">Рейтинги пересчитываются после каждой турнирной партии по Эло. Нажмите на заголовок столбца, чтобы отсортировать таблицу.</p>
+      </div>
+
+      <section style="padding:32px 0 72px;">
+        <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px;flex-wrap:wrap;">
+          <div style="max-width:340px;flex:1;min-width:240px;">
+            <label for="player-search" class="form-note" style="display:block;margin-bottom:6px;">Поиск по имени, городу или званию</label>
+            <input id="player-search" type="search" placeholder="Например: Ковалёва или Киев" style="width:100%;font:400 14.5px var(--font-body);padding:10px 12px;border:1px solid var(--line-strong);border-radius:2px;background:#fff;">
+          </div>
+          <span class="mono" id="players-count" style="font-size:13px;color:var(--ink-3);"></span>
+        </div>
+
+        <div class="empty-state" id="players-empty" hidden>По этому запросу никого нет. Попробуйте другое имя или сбросьте поиск.</div>
+
+        <div class="table-wrap" style="border-top:1px solid var(--line-strong);">
+          <table class="data">
+            <thead id="players-head"></thead>
+            <tbody id="players-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="js/players.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>
