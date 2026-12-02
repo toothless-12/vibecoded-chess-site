@@ -27,9 +27,21 @@
     return null;
   }
 
+  function lastFrom(i) {
+    const a = states[i - 1].board, b = states[i].board;
+    const to = lastTo(i);
+    let loose = null;
+    for (let k = 0; k < 64; k++) {
+      if (k === to || !a[k] || a[k] === b[k]) continue;
+      if (b[to] && a[k] === b[to]) return k;
+      if (loose == null) loose = k;
+    }
+    return loose;
+  }
+
   function render() {
     view.render(states[idx], {
-      lastMove: idx > 0 ? { from: null, to: lastTo(idx) } : null,
+      lastMove: idx > 0 ? { from: lastFrom(idx), to: lastTo(idx) } : null,
       animate: true
     });
     document.getElementById('hero-ply').textContent =
@@ -43,6 +55,74 @@
       idx = idx >= states.length - 1 ? 0 : idx + 1;
       render();
     }, 1100);
+  }
+
+  /* ---------- Пословный вход заголовка ---------- */
+
+  function splitWords(el) {
+    let wi = 0;
+    function attachPunct(frag, part) {
+      const words = frag.querySelectorAll('.w-i');
+      if (words.length) {
+        words[words.length - 1].textContent += part;
+        return;
+      }
+      throw new Error('no word');
+    }
+    function walk(node, frag) {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === 3) {
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            if (/^[.,!?;:…»]+$/.test(part)) {
+              try { attachPunct(frag, part); return; } catch (e) { /* самостоятельный знак */ }
+            }
+            const outer = document.createElement('span');
+            outer.className = 'w';
+            const inner = document.createElement('span');
+            inner.className = 'w-i';
+            inner.style.setProperty('--wi', wi++);
+            inner.textContent = part;
+            outer.appendChild(inner);
+            frag.appendChild(outer);
+          });
+        } else if (child.nodeType === 1) {
+          if (child.tagName === 'BR') { frag.appendChild(child); return; }
+          const innerFrag = document.createDocumentFragment();
+          walk(child, innerFrag);
+          const wrap = child.cloneNode(false);
+          wrap.appendChild(innerFrag);
+          frag.appendChild(wrap);
+        }
+      });
+    }
+    const frag = document.createDocumentFragment();
+    walk(el, frag);
+    el.textContent = '';
+    el.appendChild(frag);
+  }
+
+  const h1 = document.querySelector('.h-display');
+  if (h1) splitWords(h1);
+
+  /* ---------- Tilt hero-доски ---------- */
+
+  const shell = boardEl;
+  const boardNode = boardEl.querySelector('.board');
+  if (boardNode && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    boardNode.classList.add('board--tilt');
+    shell.addEventListener('pointermove', (e) => {
+      const r = shell.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      boardNode.style.setProperty('--ty', (dx * 3.5).toFixed(2) + 'deg');
+      boardNode.style.setProperty('--tx', (-dy * 3.5).toFixed(2) + 'deg');
+    });
+    shell.addEventListener('pointerleave', () => {
+      boardNode.style.setProperty('--tx', '0deg');
+      boardNode.style.setProperty('--ty', '0deg');
+    });
   }
 
   render();
