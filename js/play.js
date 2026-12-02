@@ -230,23 +230,25 @@
 
   function undo() {
     if (!game.history.length || aiThinking) return;
-    const human = game.humanColor;
-    let steps = 1;
-    if (game.history.length >= 2) {
-      const last = game.history[game.history.length - 1];
-      if (Chess.colorOf(game.state.board[last.move.to] || 'p') !== human && last.move.to !== undefined) {
-        const lastMoverWhite = game.history[game.history.length - 1].state.turn === 'w';
-        if ((lastMoverWhite ? 'w' : 'b') !== human) steps = 2;
-      }
-    }
-    steps = Math.min(steps, game.history.length);
-    for (let i = 0; i < steps; i++) {
+    let popped = 0;
+    while (game.history.length) {
       const h = game.history.pop();
       game.sans.pop();
       game.state = h.state;
+      popped++;
+      if (h.state.turn === game.humanColor) break;
     }
+    if (!popped) return;
     gameOver = false;
     clearInterval(clockTimer);
+    if (game.state.turn !== game.humanColor) {
+      setStatus('Ходы отменены. Компьютер начинает…', '');
+      startClock();
+      renderClocks();
+      render();
+      queueAI();
+      return;
+    }
     setStatus('Ход отменён. Ваш ход.', '');
     startClock();
     renderClocks();

@@ -1,4 +1,4 @@
-/* Переиспользуемый компонент доски: рендер, подсветка, клики. */
+/* Переиспользуемый компонент доски: рендер, подсветка, клики, анимация хода. */
 const BoardUI = (() => {
   'use strict';
 
@@ -67,6 +67,20 @@ const BoardUI = (() => {
         if (view.targets) {
           for (const t of view.targets) {
             squares[t.to].classList.add(t.capture ? 'is-capture' : 'is-target');
+          }
+        }
+        if (view.lastMove && view.lastMove.to != null && view.lastMove.from != null && st.board[view.lastMove.to]) {
+          const fromSq = squares[view.lastMove.from];
+          const toSq = squares[view.lastMove.to];
+          if (fromSq && toSq && fromSq !== toSq) {
+            const a = fromSq.getBoundingClientRect();
+            const b = toSq.getBoundingClientRect();
+            const piece = toSq.querySelector('.board__piece');
+            if (piece && (a.width || b.width)) {
+              piece.classList.add('board__piece--anim');
+              piece.style.setProperty('--dx', (a.left - b.left) + 'px');
+              piece.style.setProperty('--dy', (a.top - b.top) + 'px');
+            }
           }
         }
       },

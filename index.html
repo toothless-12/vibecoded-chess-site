@@ -15,16 +15,16 @@
     <div class="container">
       <section class="hero">
         <div>
-          <p class="eyebrow">Клуб «Гамбит» · основан в 2011</p>
-          <h1 class="h-display">Шахматы —<br>это ремесло.</h1>
-          <p class="lead">Сервер клуба с работающим движком: играйте с компьютером в браузере, решайте ежедневные задачи, изучайте дебюты на живых досках и следите за клубным рейтингом.</p>
-          <div class="hero-actions">
+          <p class="eyebrow anim-in">Клуб «Гамбит» · основан в 2011</p>
+          <h1 class="h-display anim-in anim-in-1">Шахматы —<br>это <em>ремесло</em>.</h1>
+          <p class="lead anim-in anim-in-2">Сервер клуба с работающим движком: играйте с компьютером в браузере, решайте ежедневные задачи, изучайте дебюты на живых досках и следите за клубным рейтингом.</p>
+          <div class="hero-actions anim-in anim-in-3">
             <a class="btn btn--accent btn--lg" href="play.html">Начать партию</a>
             <a class="btn btn--ghost btn--lg" href="puzzles.html">Задача дня</a>
           </div>
         </div>
         <div>
-          <div id="hero-board" class="board-shell" title="Нажмите, чтобы перейти к следующему ходу"></div>
+          <div id="hero-board" class="board-shell anim-in anim-in-2" title="Нажмите, чтобы перейти к следующему ходу"></div>
           <p class="hero-side__caption">
             <span id="hero-ply">начальная позиция</span>
             <span>Моргенштерн — Андерсен, 1858</span>
@@ -35,10 +35,22 @@
 
     <div class="container">
       <section class="stat-strip" aria-label="Клуб в цифрах">
-        <div><span class="num">2 418</span><span class="lbl">членов клуба</span></div>
-        <div><span class="num">146 902</span><span class="lbl">партий сыграно в 2025 году</span></div>
-        <div><span class="num">31 040</span><span class="lbl">задач в библиотеке</span></div>
-        <div><span class="num">12</span><span class="lbl">турниров в сезонном календаре</span></div>
+        <div><span class="num" data-count="2418">0</span><span class="lbl">членов клуба</span></div>
+        <div><span class="num" data-count="146902">0</span><span class="lbl">партий сыграно в 2025 году</span></div>
+        <div><span class="num" data-count="31040">0</span><span class="lbl">задач в библиотеке</span></div>
+        <div><span class="num" data-count="12">0</span><span class="lbl">турниров в сезонном календаре</span></div>
+      </section>
+    </div>
+
+    <div class="container">
+      <section class="section--tight" style="padding-top:40px;padding-bottom:40px;" aria-label="Идущие партии">
+        <div class="ticker anim-in anim-in-3">
+          <div class="ticker__head">
+            <span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);">Сейчас играют</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-3);"><span class="dot dot--online"></span>трансляция лобби</span>
+          </div>
+          <div class="ticker__body" id="ticker-body"></div>
+        </div>
       </section>
     </div>
 
@@ -82,13 +94,13 @@
         </div>
         <div>
           <div class="challenge-row">
-            <span class="who"><span class="dot"></span>Марина Коваль</span>
+            <span class="who"><span class="dot dot--online"></span>Марина Коваль</span>
             <span class="rating">1843</span>
             <span class="tc">10+0 · рапид</span>
             <a class="btn btn--sm btn--accent" href="play.html">Принять</a>
           </div>
           <div class="challenge-row">
-            <span class="who"><span class="dot"></span>Артём Лисицын</span>
+            <span class="who"><span class="dot dot--online"></span>Артём Лисицын</span>
             <span class="rating">2011</span>
             <span class="tc">5+0 · блиц</span>
             <a class="btn btn--sm btn--accent" href="play.html">Принять</a>
